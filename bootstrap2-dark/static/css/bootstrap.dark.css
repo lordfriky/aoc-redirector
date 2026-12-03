@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+body {
+  background-color: #000 !important;
+  color: #bbb !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #ddd !important;
+  font-family: 'Fira Code', 'Fira Mono', 'Consolas', 'Menlo', 'Monaco', monospace !important;
+  font-weight: 500;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.1rem; }
+h4 { font-size: 1rem; }
+h5 { font-size: 0.95rem; }
+h6 { font-size: 0.9rem; }
+
+a {
+  color: #e63d24 !important;
+}
+
+a:hover {
+  color: #e4007c !important;
+  text-decoration: underline;
+}
+
+.centered-row {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.navbar, .navbar-dark.bg-dark {
+  background: linear-gradient(to bottom, #333 0%, #222 100%) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25), inset 0 -1px 0 rgba(0,0,0,0.1);
+  border-bottom: 3px solid #e4007c !important;
+}
+
+.navbar .navbar-brand {
+  color: #fff !important;
+  text-shadow: none;
+  font-weight: bold;
+}
+
+.navbar .navbar-brand:hover {
+  color: #e63d24 !important;
+}
+
+.navbar .nav-link, .navbar .navbar-nav .nav-link {
+  color: #e63d24 !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-left: 1px solid #e4007c;
+  padding-left: 12px;
+  padding-right: 12px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.navbar .navbar-nav .nav-item:first-child .nav-link {
+  border-left: 1px solid #e4007c;
+}
+
+.navbar .navbar-nav .nav-item:last-child .nav-link {
+  border-right: 1px solid #e4007c;
+}
+
+.navbar .nav-link.active, .navbar .nav-link:focus, .navbar .nav-link:hover {
+  color: #e4007c !important;
+  background: rgba(228, 0, 124, 0.1) !important;
+  border-radius: 4px;
+}
+
+.card {
+  background-color: #222 !important;
+  color: #bbb !important;
+  border: 1px solid #4b8bb3 !important;
+  border-radius: 8px;
+}
+
+.card-body, .card-header, .card-footer {
+  background-color: transparent !important;
+  color: #bbb !important;
+  border: none !important;
+}
+
+.card-title, .card-header {
+  color: #4b8bb3 !important;
+}
+
+.btn, .btn-primary, .btn-outline-secondary, .btn-sm {
+  background-color: #333 !important;
+  color: #e63d24 !important;
+  border-color: #e63d24 !important;
+}
+
+.btn:hover, .btn-primary:hover, .btn-outline-secondary:hover {
+  background-color: #e4007c !important;
+  color: #fff !important;
+  border-color: #e4007c !important;
+}
+
+.sidebar-nav, aside#sidebar {
+  background: #181818 !important;
+  color: #bbb !important;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid #306998;
+  box-sizing: border-box;
+  align-self: flex-start;
+  margin-top: 1.5rem;
+}
+
+/* Compact social buttons - remove full width */
+.social-widget .social-btn {
+  padding: 6px 12px !important;
+  margin: 2px auto !important;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  min-height: auto !important;
+  width: auto !important;
+  max-width: 200px;
+  display: block;
+}
+
+.social-widget .social-btn .fab {
+  width: 16px;
+  text-align: center;
+}
+
+/* Compact sponsor widgets */
+.sponsor-widget {
+  padding: 8px 12px !important;
+  margin-bottom: 8px !important;
+}
+
+.sponsor-widget .btn {
+  padding: 2px 6px !important;
+  font-size: 0.7rem !important;
+  min-height: auto !important;
+}
+
+/* Compact JetBrains widget */
+.jetbrains-widget {
+  padding: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+.jetbrains-widget .btn {
+  padding: 4px 8px !important;
+  font-size: 0.75rem !important;
+  min-height: auto !important;
+}
+
+/* Content spacing */
+#content, .content-section, .col-md-9 {
+  margin-top: 1.5rem;
+}
+
+/* Speaker cards and content sections with blue borders */
+.speaker-card, .content-card {
+  background: #2d2d2d;
+  border: 2px solid #4b8bb3;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Sponsor info boxes */
+.sponsor-info {
+  background: #2d2d2d;
+  border: 2px solid #4b8bb3;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Content cards and sections */
+.content-section {
+  background: #222;
+  border: 2px solid #4b8bb3;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Mobile - make sidebar break out of Bootstrap constraints */
+@media (max-width: 767px) {
+  .col-md-3 {
+    width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    padding: 0 !important;
+  }
+  
+  .sidebar-nav, aside#sidebar {
+    width: 100% !important;
+    margin: 0 auto !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
+
+.nav-header h5, .nav-header h4 {
+  color: #e63d24 !important;
+}
+
+.nav.flex-column .nav-link, .nav.flex-column .btn {
+  color: #bbb !important;
+}
+
+.nav.flex-column .nav-link:hover, .nav.flex-column .btn:hover {
+  color: #e4007c !important;
+  background: #222 !important;
+}
+
+.list-group-item {
+  background: #181818 !important;
+  color: #bbb !important;
+  border-color: #333 !important;
+}
+
+.pagination .page-link {
+  background: #222 !important;
+  color: #4b8bb3 !important;
+  border-color: #306998 !important;
+}
+
+.pagination .page-item.active .page-link {
+  background: #306998 !important;
+  color: #222 !important;
+  border-color: #4b8bb3 !important;
+}
+
+footer, address#about {
+  color: #bbb !important;
+}
+
+.social-widget {
+  max-width: 160px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.social-btn {
+  width: 100%;
+  min-width: 0;
+  max-width: 160px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 1.5rem !important;
+  margin: 0.15rem 0;
+  text-align: left;
+}
+
+.social-btn i {
+  margin-right: 0.4em;
+  font-size: 1em !important;
+}
+
+@media (max-width: 767.98px) {
+  .social-widget { max-width: 100%; }
+  .social-btn { max-width: 100%; }
+}
+
+body, .btn, .nav, .nav-link, .card, .sidebar-nav, .list-group-item, .pagination, .social-btn, .social-widget {
+  font-family: 'Fira Code', 'Fira Mono', 'Consolas', 'Menlo', 'Monaco', monospace !important;
+}

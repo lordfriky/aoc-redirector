@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ SITENAME }} · {{ category }}{% endblock %}
+{% block content %}
+<section class="category-page" aria-labelledby="category-title">
+  <div class="category-heading">
+    <div>
+      <p class="eyebrow">Archivo de la comunidad</p>
+      <h1 id="category-title">{{ category }}</h1>
+    </div>
+    <p>Explora lo que hemos compartido y encuentra la charla, recurso o experiencia que te interesa.</p>
+  </div>
+
+  {% if articles %}
+  <label class="category-search">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <span class="sr-only">Buscar en {{ category }}</span>
+    <input id="article-search" type="search" placeholder="Buscar una charla, tema o curso…" autocomplete="off" aria-controls="category-articles">
+  </label>
+
+  <div class="category-article-list" id="category-articles" aria-live="polite">
+    {% for article in articles %}
+    <article class="category-article" data-search="{{ (article.title ~ ' ' ~ article.summary)|striptags|lower|e }}">
+      {% if article.image %}
+      <a class="category-article-image" href="{{ SITEURL }}/{{ article.url }}" tabindex="-1" aria-hidden="true"><img src="{{ SITEURL }}/{{ article.image }}" alt="" loading="lazy"></a>
+      {% else %}
+      <div class="category-article-image story-image-placeholder" aria-hidden="true"><span>🐍</span></div>
+      {% endif %}
+      <div class="category-article-content">
+        <div class="category-article-meta"><span>{{ article.category }}</span><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></div>
+        <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+        <p>{{ article.summary|striptags|truncate(190, True, '…') }}</p>
+        <a class="category-read-more" href="{{ SITEURL }}/{{ article.url }}">Leer publicación <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="category-empty" id="category-empty" role="status">No encontramos publicaciones con ese término. Prueba con otra palabra.</p>
+  {% else %}
+  <p class="category-empty is-visible">Todavía no hay publicaciones en esta sección.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if articles %}
+<script>
+  (() => {
+    const search = document.getElementById('article-search');
+    const cards = Array.from(document.querySelectorAll('.category-article'));
+    const emptyState = document.getElementById('category-empty');
+    if (!search || !emptyState) return;
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matches = card.dataset.search.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      emptyState.classList.toggle('is-visible', visibleCount === 0);
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block body_class %}aoc-page{% endblock %}
+{% block content %}
+{% include 'snowflakes.html' %}
+<section class="aoc-component" aria-labelledby="aoc-title">
+  <div class="aoc-logo" id="aocLogo" role="img" aria-label="Advent of Code 2026">
+    <span class="aoc-logo-name">Advent of Code</span>
+    <span class="aoc-year-template" id="aocYearTemplate">
+      <span class="aoc-year-syntax">$year=</span><span class="aoc-year-value">2026</span><span class="aoc-year-syntax">;</span>
+    </span>
+  </div>
+
+  <h1 class="aoc-title" id="aoc-title">Resuelve cada reto en comunidad.</h1>
+  <p class="aoc-lead">¡Únete a nuestro leaderboard!</p>
+
+  <div class="aoc-code-panel">
+    <p class="aoc-code-label" id="aoc-code-label">Código de invitación</p>
+    <div class="aoc-code-box">
+      <code class="aoc-code-value" id="aocLeaderboardCode" aria-labelledby="aoc-code-label">{{ AOC_LEADERBOARD_CODE }}</code>
+      <button class="aoc-copy-button" id="aocCopyButton" type="button" aria-label="Copiar código" title="Copiar código">
+        <i class="far fa-copy" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="aoc-copy-status" id="aocCopyStatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <a class="aoc-primary-link" href="https://adventofcode.com/2026/leaderboard/private" target="_blank" rel="noopener noreferrer" aria-label="Ir a Advent of Code (se abre en una pestaña nueva)">
+    <span>Ir a Advent of Code</span>
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+  </a>
+
+  <section class="aoc-manual" aria-labelledby="aoc-manual-title">
+    <h2 class="aoc-manual-title" id="aoc-manual-title">Cómo unirte</h2>
+    <ol class="aoc-manual-steps">
+      <li class="aoc-manual-step">
+        <span class="aoc-manual-number" aria-hidden="true">1</span>
+        <span class="aoc-manual-text">Copia el código de arriba.</span>
+      </li>
+      <li class="aoc-manual-step">
+        <span class="aoc-manual-number" aria-hidden="true">2</span>
+        <span class="aoc-manual-text">Crea tu cuenta o inicia sesión en Advent of Code.</span>
+      </li>
+      <li class="aoc-manual-step">
+        <span class="aoc-manual-number" aria-hidden="true">3</span>
+        <span class="aoc-manual-text">Pega el código en el leaderboard privado.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="aoc-community" aria-labelledby="aoc-community-title">
+    <div class="aoc-community-copy">
+      <h2 class="aoc-community-title" id="aoc-community-title">Sesiones en Discord</h2>
+      <p class="aoc-community-description">Comparte ideas, compara enfoques y resuelve dudas con la comunidad.</p>
+    </div>
+    <div class="aoc-community-action">
+      <div class="aoc-discord-action">
+        {% for name, link in SOCIAL %}
+          {% if name.lower() == 'discord' %}
+            <a href="{{ link }}" target="_blank" rel="noopener noreferrer" class="aoc-discord-button" title="{{ name }}" aria-label="Unirme a Discord (se abre en una pestaña nueva)">
+              <i class="fab fa-discord" aria-hidden="true"></i>
+              <span>Unirme a Discord</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <p class="aoc-community-schedule">Del <strong>1</strong> al <strong>12</strong> de diciembre, a las <strong>9:00</strong> p. m.</p>
+  </section>
+</section>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{{ SITEURL }}/theme/js/aoc.js"></script>
+{% endblock scripts %}

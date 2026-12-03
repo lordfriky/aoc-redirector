@@ -1,0 +1,40 @@
+
+
+<section class="sidebar-card sidebar-community" aria-labelledby="sidebar-community-title">
+  <h2 id="sidebar-community-title">¿Te gustaría participar?</h2>
+  <p>Conecta con otras personas que disfrutan Python y entérate de las próximas actividades.</p>
+        <div class="sidebar-social" aria-label="Redes sociales">
+          {% for name, link in SOCIAL %}
+            <a href="{{ link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm social-btn text-left d-flex align-items-center justify-content-start" title="{{ name }}" aria-label="{{ name }}">
+              {% if name.lower() == 'github' %}<i class="fab fa-github fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'twitter' %}<i class="fab fa-twitter fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'x' %}<i class="fab fa-x-twitter fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'facebook' %}<i class="fab fa-facebook fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'instagram' %}<i class="fab fa-instagram fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'linkedin' %}<i class="fab fa-linkedin fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'youtube' %}<i class="fab fa-youtube fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'tiktok' %}<i class="fab fa-tiktok fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              {% if name.lower() == 'discord' %}<i class="fab fa-discord fa-lg me-2" aria-hidden="true"></i>{% endif %}
+              <span>{{ name }}</span>
+            </a>
+          {% endfor %}
+        </div>
+</section>
+
+<section class="sidebar-card" aria-labelledby="sidebar-thanks-title">
+  <h2 id="sidebar-thanks-title">Con el apoyo de</h2>
+  <div class="sponsor-logos">
+    <a href="https://www.griddynamics.com/" target="_blank" rel="noopener noreferrer" aria-label="Grid Dynamics"><img src="{{ SITEURL }}/images/sponsors/gd-logo.svg" alt="Grid Dynamics"></a>
+    <a href="https://www.lyft.com/" target="_blank" rel="noopener noreferrer" aria-label="Lyft"><img src="{{ SITEURL }}/images/sponsors/lyft.png" alt="Lyft"></a>
+    <a href="https://www.slalom.com/mx/es" target="_blank" rel="noopener noreferrer" aria-label="Slalom"><img src="{{ SITEURL }}/images/sponsors/slalom.svg" alt="Slalom"></a>
+    <a href="https://www.improving.com/" target="_blank" rel="noopener noreferrer" aria-label="Improving"><img src="{{ SITEURL }}/images/sponsors/improving.png" alt="Improving"></a>
+    <a href="https://www.yotepresto.com/" target="_blank" rel="noopener noreferrer" aria-label="YoTePresto"><img src="{{ SITEURL }}/images/sponsors/yo_te_presto.svg" alt="YoTePresto"></a>
+    <a href="https://www.howdylatam.com/" target="_blank" rel="noopener noreferrer" aria-label="Howdy"><img src="{{ SITEURL }}/images/sponsors/howdy.png" alt="Howdy"></a>
+  </div>
+  <a class="jetbrains-feature" href="https://www.jetbrains.com/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio de JetBrains, se abre en una pestaña nueva">
+    <img class="jetbrains-badge jetbrains-badge-light" src="{{ SITEURL }}/images/sponsors/jetbrains-badge-light.svg" width="2087" height="1271" alt="" aria-hidden="true" loading="lazy">
+    <img class="jetbrains-badge jetbrains-badge-dark" src="{{ SITEURL }}/images/sponsors/jetbrains-badge-dark.svg" width="2087" height="1271" alt="" aria-hidden="true" loading="lazy">
+    <span class="jetbrains-feature-copy">Gracias a JetBrains por apoyar a nuestra comunidad con licencias de cortesía.</span>
+    <span class="jetbrains-feature-action">Visitar JetBrains <span aria-hidden="true">↗</span></span>
+  </a>
+</section>

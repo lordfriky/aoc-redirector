@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    {% include 'analytics.html' %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (() => {
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('pythonistas-theme'); } catch (error) {}
+        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (systemPrefersDark ? 'dark' : 'light');
+      })();
+    </script>
+    <meta name="description" content="Pythonistas GDL es una comunidad abierta para aprender, practicar y compartir Python en Guadalajara. Conoce nuestras reuniones, recursos y ponentes.">
+    <meta name="author" content="{{ AUTHOR }}">
+    <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+
+    {% include 'social_meta.html' %}
+    {% include 'structured_data.html' %}
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/fontawesome.min.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/bootstrap.dark.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/pygments.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/speakers.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/sponsors.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/events.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/theme/css/site.css?layout=mobile-paths-themed-badges-caption">
+    <link rel="shortcut icon" href="{{ BASEURL }}/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="{{ BASEURL }}/favicon.ico">
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#content">Saltar al contenido</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+        <div class="container centered-row">
+          <a class="navbar-brand" href="{{ BASEURL }}/index.html" aria-label="Pythonistas GDL, inicio">
+            <img src="{{ SITEURL }}/images/pythonistas_gdl_26s.png" alt="" width="44" height="44">
+            <span>Pythonistas <strong>GDL</strong></span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="{{ BASEURL }}/index.html">Página principal</a></li>
+              <li class="nav-item nav-theme">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" aria-pressed="false">
+                  <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                  <span class="theme-toggle-label">Modo oscuro</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="centered-row site-layout">
+      <div class="row align-items-start">
+        <main class="col-md-9" id="content">
+          {% block content_title %}{% endblock %}
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="centered-row footer-main">
+        <a class="footer-brand" href="{{ BASEURL }}/index.html">Pythonistas <strong>GDL</strong></a>
+        <p>Una comunidad abierta para aprender y compartir Python en Guadalajara.</p>
+        <div class="footer-links">
+          <a href="{{ BASEURL }}/category/reuniones.html">Reuniones</a>
+          <a href="{{ BASEURL }}/category/recomendaciones.html">Recursos</a>
+          <a href="{{ BASEURL }}/codigo-de-conducta.html">Código de conducta</a>
+          <a href="mailto:contacto@pythonistas-gdl.org">Contacto</a>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Pythonistas GDL</span>
+          <span>Hecho con Python y comunidad.</span>
+        </div>
+      </div>
+    </footer>
+
+    {% include 'piwik.html' %}
+    {% include 'disqus_script.html' %}
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="{{ SITEURL }}/theme/js/theme.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
