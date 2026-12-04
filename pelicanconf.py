@@ -51,7 +51,7 @@ DEFAULT_PAGINATION = 6
 FB_APP_ID = '1422153322371056'
 
 # SEO Configuration
-SITE_DESCRIPTION = 'Comunidad de entusiastas de Python en Guadalajara, México. Únete a nuestras reuniones mensuales, charlas técnicas y networking con otros pythonistas.'
+SITE_DESCRIPTION = '¡Únete a nuestro leaderboard y ven a resolver el Advent of Code 2026 con nosotros!'
 SITE_KEYWORDS = 'Python, Guadalajara, programación, desarrollo, comunidad, reuniones, charlas técnicas, networking, México, Jalisco'
 
 # Sitemap configuration
